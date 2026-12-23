@@ -1,4 +1,4 @@
-baseURL = "https://example.com/"
+baseURL = "https://blog.kanju.dev/"
 locale = "ja"
 defaultContentLanguage = "ja"
 hasCJKLanguage = true

@@ -6,13 +6,13 @@
 #+hugo_draft: false
 #+hugo_custom_front_matter: :ShowToc false
 
-このサイトは Emacs の [[https://protesilaos.com/emacs/denote][Denote]] と [[https://ox-hugo.scripter.co/][ox-hugo]] で執筆し、Nix flakes 上で Hugo ビルドして Cloudflare Pages に配信している個人サイトです。
+このサイトは Emacs の [[https://protesilaos.com/emacs/denote][Denote]] と [[https://ox-hugo.scripter.co/][ox-hugo]] で執筆し、Nix flakes 上で Hugo ビルドして Cloudflare Workers に配信している個人サイトです。
 
 * 技術スタック
 
 - 執筆・管理: Emacs + Denote（ブログ専用 Silo）
-- 変換: =ox-hugo=（=emacs-nox --batch=）
+- 変換: =ox-hugo= / =emacs-nox --batch=
 - 静的サイト生成: Hugo
 - ビルド再現性: Nix flakes
 - セキュリティ検査: =secretlint=
-- ホスティング・ドメイン: Cloudflare Pages + Cloudflare Registrar
+- ホスティング・ドメイン: Cloudflare Workers + Cloudflare Registrar

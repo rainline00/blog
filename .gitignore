@@ -1,0 +1,24 @@
+# Generated Hugo content (source of truth is org/)
+content/posts/
+content/about.md
+content/*.md
+
+# Hugo build output & cache
+public/
+resources/
+.hugo_build.lock
+
+# Nix build symlinks
+result
+result-*
+
+# Node.js (secretlint)
+node_modules/
+
+# Emacs temporary files
+*~
+\#*\#
+.\#*
+
+# macOS
+.DS_Store

@@ -1,0 +1,58 @@
+baseURL = "https://example.com/"
+locale = "ja"
+defaultContentLanguage = "ja"
+hasCJKLanguage = true
+title = "Kanju's blog"
+theme = "papermod"
+
+[pagination]
+  pagerSize = 10
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      # Recommended by ox-hugo for trusted self-authored Org content
+      unsafe = true
+  [markup.highlight]
+    style = "dracula"
+    noClasses = true
+    lineNos = false
+    guessSyntax = true
+
+[params]
+  author = "Kanju"
+  description = "Emacs Denote と ox-hugo と Hugo で管理する個人サイト"
+  defaultTheme = "auto"
+  ShowReadingTime = true
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowToc = true
+  TocOpen = false
+  mainSections = ["posts"]
+
+  [params.homeInfoParams]
+    Title = "Kanju's blog"
+    Content = "Emacs Denote / ox-hugo / Hugo / Nix flakes で運用している個人サイトです。"
+
+[[menus.main]]
+  name = "Posts"
+  pageRef = "/posts"
+  weight = 10
+
+[[menus.main]]
+  name = "Tags"
+  pageRef = "/tags"
+  weight = 20
+
+[[menus.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 30

@@ -1,0 +1,12 @@
+{
+  "name": "personal-blog",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal website built with Denote, ox-hugo, Hugo, and Nix flakes",
+  "scripts": {
+    "lint:secret": "secretlint '**/*'"
+  },
+  "devDependencies": {
+    "secretlint": "^14.0.0"
+  }
+}

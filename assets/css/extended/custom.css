@@ -1,0 +1,192 @@
+/* ==========================================================================
+   Dracula (Dark) / Alucard (Light) palette + Japanese typography
+   Automatically bundled after PaperMod's core styles.
+   ========================================================================== */
+
+:root {
+  /* Layout & typography */
+  --main-width: 760px;
+  --radius: 10px;
+
+  /* Alucard (Dracula Official Light) */
+  --theme: #fffbeb;
+  --entry: #fffdf5;
+  --primary: #1f1f1f;
+  --content: #2b2923;
+  --secondary: #5c5749;
+  --tertiary: #ebe4ce;
+  --border: #e2dcc6;
+  --code-bg: #f3ecd4;
+  --code-block-bg: #282a36;
+
+  /* Custom accent tokens (WCAG AA compliant) */
+  --accent: #a3144d;
+  --accent-hover: #644ac9;
+  --accent-soft: rgba(163, 20, 77, 0.08);
+  --inline-code-fg: #644ac9;
+  --blockquote-bg: rgba(163, 20, 77, 0.05);
+}
+
+:root[data-theme="dark"] {
+  /* Dracula (Dark) */
+  --theme: #282a36;
+  --entry: #343746;
+  --primary: #f8f8f2;
+  --content: #f8f8f2;
+  --secondary: #c3c6d4;
+  --tertiary: #44475a;
+  --border: #44475a;
+  --code-bg: #44475a;
+  --code-block-bg: #21222c;
+
+  /* Custom accent tokens (WCAG AA compliant) */
+  --accent: #ff79c6;
+  --accent-hover: #bd93f9;
+  --accent-soft: rgba(255, 121, 198, 0.14);
+  --inline-code-fg: #f1fa8c;
+  --blockquote-bg: rgba(255, 121, 198, 0.08);
+}
+
+/* Keep list & single pages consistent on both light and dark */
+.list {
+  background: var(--theme);
+}
+
+/* Japanese-friendly font stack & comfortable line height */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans", "BIZ UDPGothic", "Noto Sans JP", Meiryo, sans-serif;
+  line-height: 1.85;
+  font-feature-settings: "palt";
+}
+
+code,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", monospace;
+}
+
+/* Header & navigation accents */
+.nav a:hover {
+  color: var(--accent);
+}
+
+#menu .active {
+  border-bottom: 2px solid var(--accent);
+  color: var(--accent);
+}
+
+/* Post cards on home & list pages */
+.post-entry {
+  border: 1px solid var(--border);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-entry:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="dark"] .post-entry:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+/* Links inside article content */
+.post-content a {
+  color: var(--accent);
+  box-shadow: 0 1px 0 var(--accent);
+  transition: color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.post-content a:hover {
+  color: var(--accent-hover);
+  box-shadow: 0 2px 0 var(--accent-hover);
+}
+
+/* Headings inside article content */
+.post-content h2 {
+  margin-top: 2.4rem;
+  margin-bottom: 1rem;
+  padding-left: 0.7rem;
+  border-left: 3px solid var(--accent);
+  line-height: 1.4;
+}
+
+.post-content h3 {
+  margin-top: 1.8rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.45;
+}
+
+/* Blockquote */
+.post-content blockquote {
+  margin: 1.5rem 0;
+  padding: 0.85rem 1.2rem;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--blockquote-bg);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.post-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* Inline code */
+.post-content :not(pre) > code {
+  color: var(--inline-code-fg);
+  background: var(--code-bg);
+  border-radius: 5px;
+  padding: 0.15em 0.42em;
+  font-size: 0.88em;
+}
+
+/* Code blocks */
+.post-content .highlight {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+/* Tables */
+.post-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.5rem 0;
+}
+
+.post-content table th {
+  background: var(--accent-soft);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.post-content table th,
+.post-content table td {
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.85rem;
+}
+
+/* Tags & taxonomy chips */
+.post-tags a,
+.terms-tags a {
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.post-tags a:hover,
+.terms-tags a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Table of Contents */
+.toc {
+  background: var(--entry);
+  border: 1px solid var(--border);
+}
+
+.toc a:hover {
+  color: var(--accent);
+}

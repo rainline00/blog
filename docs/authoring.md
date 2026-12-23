@@ -63,16 +63,16 @@ $0
 
 ---
 
-## 4. Cloudflare Registrar / Pages セットアップ手順
+## 4. Cloudflare Registrar / Workers（Static Assets）セットアップ手順
 
 1. **ドメイン取得**: Cloudflare Dashboard → **Domain Registration** → **Register Domains** で希望ドメインを取得（原価・DNS 自動管理）。
-2. **Cloudflare Pages プロジェクト作成**:
-   - **Workers & Pages** → **Create** → **Pages** → **Upload assets**（Direct Upload）でプロジェクトを作成（例: `personal-blog`）。
+2. **Cloudflare Workers 作成**:
+   - **Workers & Pages** → **Create** → **Workers** でプロジェクトを作成（`wrangler.jsonc` の `name` と一致させる。現在 `blog`）。
 3. **独自ドメイン紐づけ**:
-   - 作成した Pages プロジェクト → **Custom domains** → **Set up a custom domain** → 取得ドメインを入力（DNS レコードと SSL 証明書が自動設定）。
-4. **GitHub Secrets / Variables 登録**:
-   - Cloudflare Dashboard → **My Profile** → **API Tokens** → **Create Custom Token** で `Account / Cloudflare Pages: Edit` 権限のみのトークンを作成。
+   - 作成した Worker → **Settings** → **Domains & Routes** → **Add** → **Custom Domain** に取得ドメイン（例: `blog.kanju.dev`）を入力（DNS レコードと SSL 証明書が自動設定）。
+   - `wrangler.jsonc` には `routes` を書かないことで、Dashboard 側の Custom Domain 設定を維持する。
+4. **GitHub Secrets 登録**:
+   - Cloudflare Dashboard → **My Profile** → **API Tokens** → **Create Custom Token** で `Account / Workers Scripts: Edit` 権限のトークンを作成（またはテンプレート「Edit Cloudflare Workers」を使用）。
    - GitHub リポジトリ → **Settings** → **Secrets and variables** → **Actions** に以下を登録:
      - Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`
-     - Variables（任意）: `CLOUDFLARE_PAGES_PROJECT`（未設定時の既定値は `personal-blog`）
 5. **`hugo.toml` 更新**: `baseURL = "https://<取得ドメイン>/"` に書き換えて `main` に push。

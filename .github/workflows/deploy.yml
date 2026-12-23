@@ -15,30 +15,22 @@ jobs:
     uses: ./.github/workflows/ci.yml
 
   deploy:
-    name: Deploy to Cloudflare Pages
+    name: Deploy to Cloudflare Workers
     needs: ci
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
-      - name: Setup Nix
-        uses: DeterminateSystems/nix-installer-action@main
+      - name: Download built site artifact
+        uses: actions/download-artifact@v6
+        with:
+          name: site-dist
+          path: public
 
-      - name: Magic Nix Cache
-        uses: DeterminateSystems/magic-nix-cache-action@main
-
-      - name: Build static site
-        run: nix build .#site
-
-      - name: Prepare publish directory
-        run: |
-          mkdir -p public
-          cp -rL result/. public/
-
-      - name: Deploy to Cloudflare Pages
+      - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy public --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT || 'personal-blog' }} --branch=main
+          command: deploy

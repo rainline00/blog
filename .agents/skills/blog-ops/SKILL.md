@@ -1,7 +1,7 @@
 ---
 name: blog-ops
 description: >-
-  Operational and verification runbook for Kanju's blog (Denote Silo, ox-hugo,
+  Operational and verification runbook for the personal blog at https://blog.kanju.dev/ (Denote Silo, ox-hugo,
   Hugo PaperMod, Nix flakes, secretlint, GitHub Actions, Cloudflare Workers).
   Use when modifying scripts/export.el, flake.nix, hugo.toml, custom.css, or
   CI/CD deployment workflows, or when troubleshooting build/deploy failures.

@@ -1,4 +1,4 @@
-# Kanju's blog
+# (W)HERE
 
 Emacs の **Denote**（Org-mode）で執筆・管理し、**`ox-hugo` + Hugo + Nix flakes + GitHub Actions + Cloudflare Workers（Static Assets）** で自動公開する個人ブログリポジトリです。
 

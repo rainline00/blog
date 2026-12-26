@@ -2,7 +2,7 @@ baseURL = "https://blog.kanju.dev/"
 locale = "ja"
 defaultContentLanguage = "ja"
 hasCJKLanguage = true
-title = "Kanju's blog"
+title = "(W)HERE"
 theme = "papermod"
 
 [pagination]
@@ -28,7 +28,7 @@ theme = "papermod"
 
 [params]
   author = "Kanju"
-  description = "Emacs Denote と ox-hugo と Hugo で管理する個人サイト"
+  description = "Kanju の個人サイト"
   defaultTheme = "auto"
   ShowReadingTime = true
   ShowPostNavLinks = true
@@ -39,8 +39,7 @@ theme = "papermod"
   mainSections = ["posts"]
 
   [params.homeInfoParams]
-    Title = "Kanju's blog"
-    Content = "Emacs Denote / ox-hugo / Hugo / Nix flakes で運用している個人サイトです。"
+    Title = "(W)HERE"
 
 [[menus.main]]
   name = "Posts"
